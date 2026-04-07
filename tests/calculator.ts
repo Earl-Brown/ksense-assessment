@@ -254,7 +254,7 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-02-02",
     "diagnosis": "Hypertension_Elderly",
     "medications": "Losartan 100mg, Metoprolol 50mg",
-    "bprisk": 2,
+    "bprisk": 3,
     "temprisk": 0,
     "agerisk": 2
   }, {
