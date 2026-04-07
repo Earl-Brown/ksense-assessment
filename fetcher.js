@@ -1,11 +1,6 @@
-import pRetry, { AbortError } from 'p-retry';
+import { AbortError } from 'p-retry';
 
-const HttpError = (status) => {
-  const error = new Error(`Http error with status ${status}`);
-  error.name = 'HttpError';
-  error.status = status;
-  return error;
-}
+const retryMultiplier = 1000;
 
 class fetcher {
   constructor({ apiKey, apiUrl }) {
@@ -23,13 +18,10 @@ class fetcher {
       ...options.headers,
     };
     const response = await fetch(url, { ...options, headers });
-    console.log('Received response with status:', response.status, await response.clone().json());
-    const { data, pagination } = await response.json();
-    return {
-      data,
-      pagination,
-      status: response.status
-    };
+    const payload = await response.json();
+    const { data, pagination } = payload
+
+    return { ...payload, status: response.status }
   }
 
   async FetchAllPatients(options) {
@@ -42,32 +34,66 @@ class fetcher {
     const allData = [];
     var retries = 0
 
-    var active = true
-    while (active) {
+    const triggerRetry = async (delay, reason) => {
+      retries++;
+      const retryDelay = (delay * retries) * retryMultiplier;
+      if (retries < maxRetries) {
+        console.warn(`Retrying attempt ${retries} after ${retryDelay}ms becasue of ${reason} `);
+        await new Promise(resolve => setTimeout(resolve, retryDelay));
+      } else {
+        console.error(`Max retries reached. Aborting.`);
+        throw new AbortError(new AbortError("max retries reached")); // Abort retries after max attempts
+      }
+    }
+
+    while (true) {
       try {
-        const { data, pagination, status } = await this.FetchPatients(fetchOptions);
+        const fetchResult = await this.FetchPatients(fetchOptions);
+
+        const { status } = fetchResult;
+
         if (status >= 200 && status < 300) {
+          if (!fetchResult.data || !fetchResult.pagination) {
+            // invalid payload, retry the request
+            triggerRetry(retryDelay, 'Invalid response format');
+            continue;
+          }
+
+          const {data, pagination} = fetchResult;
           retries = 0; // Reset retries on success
-        } else if (retryStates.includes(status)) {
-          retries++;
-          if (retries < maxRetries) {
-            console.warn(`Received status ${status}. Retrying attempt ${retries} after ${retryDelay}ms...`);
-            await new Promise(resolve => setTimeout(resolve, retryDelay));
-            continue; // Retry the request
+          if (Array.isArray(data)) {
+            allData.push(...data);
+          }
+          if (pagination.hasNext) {
+            fetchOptions.page = fetchOptions.page + 1;
+            continue;
           } else {
-            console.error(`Max retries reached for status ${status}. Aborting.`);
-            throw new AbortError(new HttpError(status)); // Abort retries after max attempts
+            return allData
           }
         }
 
-        allData.push(...data);
-        if (pagination.hasNext) {
-          fetchOptions.page = fetchOptions.page + 1;
+
+
+        if (status == 429) {
+          var retryAfter = parseInt(fetchResult.retryAfter);
+          if (isNaN(retryAfter)) retryAfter = retryDelay; // Default to retryDelay if retryAfter is not provided or invalid
+
+          await triggerRetry(retryAfter, 'Rate limit exceeded'); // Exponential backoff for 429 errors
+
+          continue; // Retry the request
         }
-        active = pagination.hasNext
+
+        else if (retryStates.includes(status)) {
+          await triggerRetry(retryDelay, `Retryable status code: ${status}`);
+          continue;
+        }
+
+        else {
+          throw new AbortError(`Non-retryable status code: ${status}`); // Non-retryable error, will be caught by the catch block
+        }
 
       } catch (err) {
-        console.error(`Unrecoverable error with status ${err.status}.`);
+        console.error(`Unrecoverable error occurred: ${err.message}`, err);
         throw new AbortError(err); // Abort retries for non-retryable errors
       };
     }
