@@ -1,7 +1,11 @@
-import type {Patient} from "../calculator.ts";
-import {Calculator} from "../calculator.ts";
+import type { Patient } from "../calculator.ts";
+import { Calculator } from "../calculator.ts";
 
-const patientData: Patient[] = [
+interface TestPatient extends Patient {
+  bprisk: number;
+}
+
+const patientData: TestPatient[] = [
   {
     "patient_id": "DEMO001",
     "name": "TestPatient, John",
@@ -11,9 +15,9 @@ const patientData: Patient[] = [
     "temperature": 98.6,
     "visit_date": "2024-01-15",
     "diagnosis": "Sample_Hypertension",
-    "medications": "DemoMed_A 10mg, TestDrug_B 500mg"
-  },
-  {
+    "medications": "DemoMed_A 10mg, TestDrug_B 500mg",
+    "bprisk": 2
+  }, {
     "patient_id": "DEMO002",
     "name": "AssessmentUser, Jane",
     "age": 67,
@@ -22,27 +26,222 @@ const patientData: Patient[] = [
     "temperature": 99.2,
     "visit_date": "2024-01-16",
     "diagnosis": "Eval_Diabetes",
-    "medications": "FakeMed 1000mg"
-  },
+    "medications": "FakeMed 1000mg",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO003",
+    "name": "SkillsTest, Bob",
+    "age": 34,
+    "gender": "M",
+    "blood_pressure": "110/70",
+    "temperature": 98.4,
+    "visit_date": "2024-01-17",
+    "diagnosis": "Routine_Checkup",
+    "medications": "n/a",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO004",
+    "name": "CodeChallenge, Alice",
+    "age": 52,
+    "gender": "F",
+    "blood_pressure": "INVALID_BP_FORMAT",
+    "temperature": 99.1,
+    "visit_date": "2024-01-18",
+    "diagnosis": "Test_Hypertension",
+    "medications": "AssessmentDrug 20mg",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO005",
+    "name": "DataTest, Charlie",
+    "age": 28,
+    "gender": "M",
+    "blood_pressure": "N/A",
+    "temperature": 101.8,
+    "visit_date": "2024-01-19",
+    "diagnosis": "Fever_Assessment",
+    "medications": "TestFlu 75mg",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO006",
+    "name": "EdgeCase, Diana",
+    "age": 73,
+    "gender": "F",
+    "blood_pressure": "130/85",
+    "temperature": 96.2,
+    "visit_date": "2024-01-20",
+    "diagnosis": "Elderly_Checkup",
+    "medications": "DemoAspirin 81mg daily",
+    "bprisk": 2
+  }, {
+    "patient_id": "DEMO007",
+    "name": "ErrorTest, Frank",
+    "age": 41,
+    "gender": "M",
+    "blood_pressure": "150/95",
+    "temperature": "TEMP_ERROR",
+    "visit_date": "2024-01-21",
+    "diagnosis": "High_Fever",
+    "medications": "TestAntibiotic 500mg TID",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO008",
+    "name": "BoundaryCase, Grace",
+    "age": 59,
+    "gender": "F",
+    "blood_pressure": "125/82",
+    "temperature": 102.3,
+    "visit_date": "2024-01-22",
+    "diagnosis": "Severe_Fever",
+    "medications": "AssessmentMed 850mg BID",
+    "bprisk": 2
+  }, {
+    "patient_id": "DEMO009",
+    "name": "StressTest, Henry",
+    "age": 36,
+    "gender": "M",
+    "blood_pressure": "135/88",
+    "temperature": 100.1,
+    "visit_date": "2024-01-23",
+    "diagnosis": "Mild_Fever",
+    "medications": "DemoMed 50mg",
+    "bprisk": 2
+  }, {
+    "patient_id": "DEMO010",
+    "name": "FinalTest, Ivy",
+    "age": 48,
+    "gender": "F",
+    "blood_pressure": "145/92",
+    "temperature": 98.1,
+    "visit_date": "2024-01-24",
+    "diagnosis": "Assessment_Complete",
+    "medications": "n/a",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO012",
+    "name": "ExtremeCase, Mary",
+    "age": 89,
+    "gender": "F",
+    "blood_pressure": "180/110",
+    "temperature": 103.2,
+    "visit_date": "2024-01-25",
+    "diagnosis": "Critical_Assessment",
+    "medications": "MaxDose 100mg QID",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO013",
+    "name": "Normal, Sarah",
+    "age": 32,
+    "gender": "F",
+    "blood_pressure": "118/78",
+    "temperature": 98.7,
+    "visit_date": "2024-01-26",
+    "diagnosis": "Annual_Physical",
+    "medications": "Multivitamin daily",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO014",
+    "name": "Healthy, Mike",
+    "age": 29,
+    "gender": "M",
+    "blood_pressure": "115/75",
+    "temperature": 98.3,
+    "visit_date": "2024-01-27",
+    "diagnosis": "Sports_Physical",
+    "medications": "n/a",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO015",
+    "name": "Athlete, Lisa",
+    "age": 26,
+    "gender": "F",
+    "blood_pressure": "108/68",
+    "temperature": 97.9,
+    "visit_date": "2024-01-28",
+    "diagnosis": "Pre_Competition",
+    "medications": "Protein supplements",
+    "bprisk": 0
+  }, {
+    "patient_id": "DEMO016",
+    "name": "Hypertensive, Robert",
+    "age": 55,
+    "gender": "M",
+    "blood_pressure": "160/100",
+    "temperature": 98.5,
+    "visit_date": "2024-01-29",
+    "diagnosis": "Stage2_Hypertension",
+    "medications": "Lisinopril 20mg, Hydrochlorothiazide 25mg",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO017",
+    "name": "Borderline, Karen",
+    "age": 49,
+    "gender": "F",
+    "blood_pressure": "139/89",
+    "temperature": 98.8,
+    "visit_date": "2024-01-30",
+    "diagnosis": "Stage1_Hypertension",
+    "medications": "Amlodipine 5mg",
+    "bprisk": 2
+  }, {
+    "patient_id": "DEMO018",
+    "name": "Elevated, Tom",
+    "age": 42,
+    "gender": "M",
+    "blood_pressure": "128/75",
+    "temperature": 99,
+    "visit_date": "2024-01-31",
+    "diagnosis": "Elevated_BP",
+    "medications": "Lifestyle modifications",
+    "bprisk": 1
+  }, {
+    "patient_id": "DEMO019",
+    "name": "Senior, Betty",
+    "age": 78,
+    "gender": "F",
+    "blood_pressure": "155/95",
+    "temperature": 97.8,
+    "visit_date": "2024-02-01",
+    "diagnosis": "Geriatric_Care",
+    "medications": "Multiple daily meds",
+    "bprisk": 3
+  }, {
+    "patient_id": "DEMO020",
+    "name": "Elderly, Walter",
+    "age": 82,
+    "gender": "M",
+    "blood_pressure": "165/88",
+    "temperature": 98.1,
+    "visit_date": "2024-02-02",
+    "diagnosis": "Hypertension_Elderly",
+    "medications": "Losartan 100mg, Metoprolol 50mg",
+    "bprisk": 2
+  }, {
+    "patient_id": "DEMO021",
+    "name": "Fever, Amanda",
+    "age": 35,
+    "gender": "F",
+    "blood_pressure": "125/80",
+    "temperature": 101.5,
+    "visit_date": "2024-02-03",
+    "diagnosis": "Viral_Infection",
+    "medications": "Acetaminophen 650mg",
+    "bprisk": 2
+  }
 ]
 
-const risks = [
-  2,
-  3
-]
 
 const testBP = () => {
   const errors = [];
 
   for (let i = 0; i < patientData.length; i++) {
-      const patient = patientData[i];
-      const expectedRisk = risks[i];
-      const calculator = new Calculator(patient);
-      const bpRisk = calculator.BPRisk();
-      console.log(`Patient ${patient.patient_id} BP Risk Stage: ${bpRisk} (Expected: ${expectedRisk})`);
-      if (bpRisk !== expectedRisk) {
-        errors.push(`Patient ${patient.patient_id}: expected ${expectedRisk}, got ${bpRisk}`);
-      }
+    const patient = patientData[i];
+    const expectedRisk = patient.bprisk;
+    const calculator = new Calculator(patient);
+    const bpRisk = calculator.BPRisk();
+    console.log(`Patient ${patient.patient_id} BP Risk Stage: ${bpRisk} (Expected: ${expectedRisk})`);
+    if (bpRisk !== expectedRisk) {
+      errors.push(`Patient ${patient.patient_id}: expected ${expectedRisk}, got ${bpRisk}`);
+    }
   }
 
   return errors;
@@ -63,4 +262,4 @@ export default function runTests() {
   }
 }
 
-export {runTests}
+export { runTests }
