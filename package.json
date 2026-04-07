@@ -7,12 +7,15 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/run.ts",
+    "test": "node tests/run.ts --",
     "start": "node index.js"
   },
   "dependencies": {
     "chai": "^6.2.2",
     "dotenv": "^17.4.1",
     "p-retry": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2"
   }
 }

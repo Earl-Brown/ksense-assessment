@@ -8,3 +8,5 @@ export default async function runTests()  {
   assert(config.API_KEY, 'API_KEY should be defined in config')
   assert(config.API_URL, 'API_URL should be defined in config')
 }
+
+export { runTests};

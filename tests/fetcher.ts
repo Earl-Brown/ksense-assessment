@@ -2,7 +2,7 @@ import Fetcher from "../fetcher.js";
 import Configuration from "../config.js";
 import { assert } from "chai";
 
-export default async function testFetch() {
+export default async function runTests() {
   console.log('Running Fetch tests')
 
   const fetcher = new Fetcher(
@@ -24,7 +24,7 @@ export default async function testFetch() {
 
   console.log('\n\n\nTesting FetchAllPatients with retry logic...\n\n\n');
   await fetcher.FetchAllPatients({
-    retryStates: [500, 503],
+    retryStates: [500, 501, 502, 503, 504],
     retryDelay: 3,
     maxRetries: 8 }
   )
@@ -36,3 +36,5 @@ export default async function testFetch() {
       console.error('FetchAllPatients test failed:', err);
     });
 };
+
+export { runTests }
