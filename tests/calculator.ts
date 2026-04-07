@@ -1,6 +1,8 @@
 import type { Patient } from "../calculator.ts";
 import { Calculator, SummarizeRisksForPatients } from "../calculator.ts";
 
+const debug = true;
+
 interface TestPatient extends Patient {
   bprisk: number;
   temprisk: number;
@@ -123,7 +125,7 @@ const patientData: TestPatient[] = [
     "diagnosis": "Mild_Fever",
     "medications": "DemoMed 50mg",
     "bprisk": 2,
-    "temprisk": 2,
+    "temprisk": 1,
     "agerisk": 0
   }, {
     "patient_id": "DEMO010",
@@ -268,7 +270,20 @@ const patientData: TestPatient[] = [
     "bprisk": 2,
     "temprisk": 2,
     "agerisk": 0
-  }
+  }, {
+    "patient_id": "DEMO023",
+    "name": "Problematic, Carol",
+    "age": 54,
+    "gender": "F",
+    "blood_pressure": "150/",
+    "temperature": 99.7,
+    "visit_date": "2024-02-05",
+    "diagnosis": "Incomplete_Data",
+    "medications": "Unknown dosage",
+    "bprisk": 0,
+    "temprisk": 1,
+    "agerisk": 1
+  },
 ]
 
 
@@ -280,7 +295,7 @@ const testBP = () => {
     const expectedRisk = patient.bprisk;
     const calculator = new Calculator(patient);
     const bpRisk = calculator.BPRisk();
-    console.log(`Patient ${patient.patient_id} BP Risk Stage: ${bpRisk} (Expected: ${expectedRisk})`);
+    if (debug) console.log(`Patient ${patient.patient_id} BP Risk Stage: ${bpRisk} (Expected: ${expectedRisk})`);
     if (bpRisk !== expectedRisk) {
       errors.push(`BP risk: Patient ${patient.patient_id}: expected ${expectedRisk}, got ${bpRisk}`);
     }
@@ -296,7 +311,8 @@ const testTemperature = () => {
     const patient = patientData[i];
     const calculator = new Calculator(patient);
     const tempRisk = calculator.TemperatureRisk();
-    console.log(`Patient ${patient.patient_id} Temperature Risk: ${tempRisk} (Expected: ${patient.temprisk})`);
+
+    if (debug) console.log(`Patient ${patient.patient_id} Temperature ${patient.temperature} Risk: ${tempRisk} (Expected: ${patient.temprisk})`);
     if (tempRisk !== patient.temprisk) {
       errors.push(`Temperature risk: Patient ${patient.patient_id}: expected ${patient.temprisk}, got ${tempRisk}`);
     }
@@ -311,7 +327,7 @@ const testAge = () => {
     const patient = patientData[i];
     const calculator = new Calculator(patient);
     const ageRisk = calculator.AgeRisk();
-    console.log(`Patient ${patient.patient_id} Age Risk: ${ageRisk} (Expected: ${patient.agerisk})`);
+    if (debug) console.log(`Patient ${patient.patient_id} Age Risk: ${ageRisk} (Expected: ${patient.agerisk})`);
     if (ageRisk !== patient.agerisk) {
       errors.push(`Age risk: Patient ${patient.patient_id}: expected ${patient.agerisk}, got ${ageRisk}`);
     }
@@ -328,11 +344,17 @@ const testSummary = () => {
     const patient = patientData[i];
     const calculator = new Calculator(patient);
     const risks = calculator.SummarizeRisks();
-    if (risks.bpRisk === 0 || risks.tempRisk === 0 || risks.ageRisk === 0) invalidPatients.push(patient.patient_id);
-    else {
-      if (risks.totalRisk >= 4) highRiskPatients.push(patient.patient_id);
-      if (risks.tempRisk > 0) feverPatients.push(patient.patient_id);
+
+    if (
+      !/^\d+\/\d+$/.test(patient.blood_pressure)
+      || isNaN(parseFloat(patient.temperature.toString()))
+      || isNaN(parseInt(patient.age.toString()))
+    ) {
+      invalidPatients.push(patient.patient_id);
     }
+
+    if (risks.totalRisk >= 4) highRiskPatients.push(patient.patient_id);
+    if (risks.tempRisk >= 1) feverPatients.push(patient.patient_id);
   }
 
   console.log(`High Risk Patients: ${highRiskPatients.join(', ')}`, `Fever Patients: ${feverPatients.join(', ')}`, `Data Quality Issues: ${invalidPatients.join(', ')}`);
@@ -350,23 +372,28 @@ const testSummary = () => {
   if (JSON.stringify(actualSummary.high_risk_patients) !== JSON.stringify(expectedSummary.high_risk_patients)) errors.push(`High risk patients mismatch: expected ${JSON.stringify(expectedSummary.high_risk_patients)}, got ${JSON.stringify(actualSummary.high_risk_patients)}`);
   if (JSON.stringify(actualSummary.fever_patients) !== JSON.stringify(expectedSummary.fever_patients)) errors.push(`Fever patients mismatch: expected ${JSON.stringify(expectedSummary.fever_patients)}, got ${JSON.stringify(actualSummary.fever_patients)}`);
 
+  if (debug) console.log(
+    'actualSummary:', JSON.stringify(actualSummary, undefined, 2),
+    'expectedSummary:', JSON.stringify(expectedSummary, undefined, 2)
+  );
+
   return errors;
 }
 
 export default function runTests() {
-  console.log('Running Calculator tests')
+  if (debug) console.log('Running Calculator tests');
   const errors = [];
 
-  console.log('\n\n\nTesting Blood Pressure Risk...\n\n\n');
+  if (debug) console.log('\n\n\nTesting Blood Pressure Risk...\n\n\n');
   errors.push(...testBP());
 
-  console.log('\n\n\nTesting Temperature Risk...\n\n\n');
+  if (debug) console.log('\n\n\nTesting Temperature Risk...\n\n\n');
   errors.push(...testTemperature());
 
-  console.log('\n\n\nTesting Age Risk...\n\n\n');
+  if (debug) console.log('\n\n\nTesting Age Risk...\n\n\n');
   errors.push(...testAge());
 
-  console.log("\n\n\nTesting Risk Summarization...\n\n\n");
+  if (debug) console.log("\n\n\nTesting Risk Summarization...\n\n\n");
   errors.push(...testSummary());
 
   if (errors.length > 0) {

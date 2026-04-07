@@ -1,5 +1,7 @@
 import { AbortError } from 'p-retry';
 
+const debug = false
+
 const retryMultiplier = 1000;
 
 class fetcher {
@@ -9,7 +11,7 @@ class fetcher {
   }
 
   async FetchPatients(options) {
-    console.log('Fetching data with options:', options, this);
+    if (debug) console.log('Fetching data with options:', options, this);
     const { page, limit } = options;
     const url = `${this.apiUrl}/patients?page=${page}&limit=${limit}`;
     const headers = {
@@ -28,7 +30,8 @@ class fetcher {
     const { retryStates, retryDelay, maxRetries } = options;
     const fetchOptions = {
       page: 1,
-      limit: 5
+      limit: 5,
+      ...options
     }
 
     const allData = [];
@@ -38,7 +41,8 @@ class fetcher {
       retries++;
       const retryDelay = (delay * retries) * retryMultiplier;
       if (retries < maxRetries) {
-        console.warn(`Retrying attempt ${retries} after ${retryDelay}ms becasue of ${reason} `);
+        if (debug) console.warn(`Retrying attempt ${retries} after ${retryDelay}ms becasue of ${reason} `);
+
         await new Promise(resolve => setTimeout(resolve, retryDelay));
       } else {
         console.error(`Max retries reached. Aborting.`);
