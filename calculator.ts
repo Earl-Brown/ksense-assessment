@@ -74,7 +74,11 @@ class Calculator {
     return stage;
   }
 
-
+  TemperatureRisk() {
+    if (this.patient.temperature >= 100.1) return 2;
+    if (this.patient.temperature >= 99.6) return 1;
+    return 0;
+  }
 }
 
 export type { Patient}

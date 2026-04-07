@@ -3,6 +3,7 @@ import { Calculator } from "../calculator.ts";
 
 interface TestPatient extends Patient {
   bprisk: number;
+  temprisk: number;
 }
 
 const patientData: TestPatient[] = [
@@ -16,7 +17,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-15",
     "diagnosis": "Sample_Hypertension",
     "medications": "DemoMed_A 10mg, TestDrug_B 500mg",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO002",
     "name": "AssessmentUser, Jane",
@@ -27,7 +29,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-16",
     "diagnosis": "Eval_Diabetes",
     "medications": "FakeMed 1000mg",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO003",
     "name": "SkillsTest, Bob",
@@ -38,7 +41,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-17",
     "diagnosis": "Routine_Checkup",
     "medications": "n/a",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO004",
     "name": "CodeChallenge, Alice",
@@ -49,7 +53,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-18",
     "diagnosis": "Test_Hypertension",
     "medications": "AssessmentDrug 20mg",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO005",
     "name": "DataTest, Charlie",
@@ -60,7 +65,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-19",
     "diagnosis": "Fever_Assessment",
     "medications": "TestFlu 75mg",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 2
   }, {
     "patient_id": "DEMO006",
     "name": "EdgeCase, Diana",
@@ -71,7 +77,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-20",
     "diagnosis": "Elderly_Checkup",
     "medications": "DemoAspirin 81mg daily",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO007",
     "name": "ErrorTest, Frank",
@@ -82,7 +89,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-21",
     "diagnosis": "High_Fever",
     "medications": "TestAntibiotic 500mg TID",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO008",
     "name": "BoundaryCase, Grace",
@@ -93,7 +101,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-22",
     "diagnosis": "Severe_Fever",
     "medications": "AssessmentMed 850mg BID",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 2
   }, {
     "patient_id": "DEMO009",
     "name": "StressTest, Henry",
@@ -104,7 +113,9 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-23",
     "diagnosis": "Mild_Fever",
     "medications": "DemoMed 50mg",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 2
+
   }, {
     "patient_id": "DEMO010",
     "name": "FinalTest, Ivy",
@@ -115,7 +126,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-24",
     "diagnosis": "Assessment_Complete",
     "medications": "n/a",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO012",
     "name": "ExtremeCase, Mary",
@@ -126,7 +138,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-25",
     "diagnosis": "Critical_Assessment",
     "medications": "MaxDose 100mg QID",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 2
   }, {
     "patient_id": "DEMO013",
     "name": "Normal, Sarah",
@@ -137,7 +150,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-26",
     "diagnosis": "Annual_Physical",
     "medications": "Multivitamin daily",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO014",
     "name": "Healthy, Mike",
@@ -148,7 +162,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-27",
     "diagnosis": "Sports_Physical",
     "medications": "n/a",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO015",
     "name": "Athlete, Lisa",
@@ -159,7 +174,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-28",
     "diagnosis": "Pre_Competition",
     "medications": "Protein supplements",
-    "bprisk": 0
+    "bprisk": 0,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO016",
     "name": "Hypertensive, Robert",
@@ -170,7 +186,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-29",
     "diagnosis": "Stage2_Hypertension",
     "medications": "Lisinopril 20mg, Hydrochlorothiazide 25mg",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO017",
     "name": "Borderline, Karen",
@@ -181,7 +198,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-30",
     "diagnosis": "Stage1_Hypertension",
     "medications": "Amlodipine 5mg",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO018",
     "name": "Elevated, Tom",
@@ -192,7 +210,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-01-31",
     "diagnosis": "Elevated_BP",
     "medications": "Lifestyle modifications",
-    "bprisk": 1
+    "bprisk": 1,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO019",
     "name": "Senior, Betty",
@@ -203,7 +222,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-02-01",
     "diagnosis": "Geriatric_Care",
     "medications": "Multiple daily meds",
-    "bprisk": 3
+    "bprisk": 3,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO020",
     "name": "Elderly, Walter",
@@ -214,7 +234,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-02-02",
     "diagnosis": "Hypertension_Elderly",
     "medications": "Losartan 100mg, Metoprolol 50mg",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 0
   }, {
     "patient_id": "DEMO021",
     "name": "Fever, Amanda",
@@ -225,7 +246,8 @@ const patientData: TestPatient[] = [
     "visit_date": "2024-02-03",
     "diagnosis": "Viral_Infection",
     "medications": "Acetaminophen 650mg",
-    "bprisk": 2
+    "bprisk": 2,
+    "temprisk": 2
   }
 ]
 
@@ -240,10 +262,25 @@ const testBP = () => {
     const bpRisk = calculator.BPRisk();
     console.log(`Patient ${patient.patient_id} BP Risk Stage: ${bpRisk} (Expected: ${expectedRisk})`);
     if (bpRisk !== expectedRisk) {
-      errors.push(`Patient ${patient.patient_id}: expected ${expectedRisk}, got ${bpRisk}`);
+      errors.push(`BP risk: Patient ${patient.patient_id}: expected ${expectedRisk}, got ${bpRisk}`);
     }
   }
 
+  return errors;
+}
+
+const testTemperature = () => {
+  const errors = [];
+
+  for (let i = 0; i < patientData.length; i++) {
+    const patient = patientData[i];
+    const calculator = new Calculator(patient);
+    const tempRisk = calculator.TemperatureRisk();
+    console.log(`Patient ${patient.patient_id} Temperature Risk: ${tempRisk} (Expected: ${patient.temprisk})`);
+    if (tempRisk !== patient.temprisk) {
+      errors.push(`Temperature risk: Patient ${patient.patient_id}: expected ${patient.temprisk}, got ${tempRisk}`);
+    }
+  }
   return errors;
 }
 
@@ -251,7 +288,11 @@ export default function runTests() {
   console.log('Running Calculator tests')
   const errors = [];
 
+  console.log('\n\n\nTesting Blood Pressure Risk...\n\n\n');
   errors.push(...testBP());
+
+  console.log('\n\n\nTesting Temperature Risk...\n\n\n');
+  errors.push(...testTemperature());
 
   if (errors.length > 0) {
     console.error(`\n${errors.length} test(s) failed:`);
