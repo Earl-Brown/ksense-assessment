@@ -1,5 +1,5 @@
 import type { Patient } from "../calculator.ts";
-import { Calculator } from "../calculator.ts";
+import { Calculator, SummarizeRisksForPatients } from "../calculator.ts";
 
 interface TestPatient extends Patient {
   bprisk: number;
@@ -319,6 +319,40 @@ const testAge = () => {
   return errors;
 }
 
+const testSummary = () => {
+  const invalidPatients = []
+  const highRiskPatients = []
+  const feverPatients = []
+
+  for (let i = 0; i < patientData.length; i++) {
+    const patient = patientData[i];
+    const calculator = new Calculator(patient);
+    const risks = calculator.SummarizeRisks();
+    if (risks.bpRisk === 0 || risks.tempRisk === 0 || risks.ageRisk === 0) invalidPatients.push(patient.patient_id);
+    else {
+      if (risks.totalRisk >= 4) highRiskPatients.push(patient.patient_id);
+      if (risks.tempRisk > 0) feverPatients.push(patient.patient_id);
+    }
+  }
+
+  console.log(`High Risk Patients: ${highRiskPatients.join(', ')}`, `Fever Patients: ${feverPatients.join(', ')}`, `Data Quality Issues: ${invalidPatients.join(', ')}`);
+
+  const expectedSummary = {
+    high_risk_patients: highRiskPatients,
+    fever_patients: feverPatients,
+    data_quality_issues: invalidPatients
+  };
+
+  const actualSummary = SummarizeRisksForPatients(patientData);
+
+  const errors = [];
+  if (JSON.stringify(actualSummary.data_quality_issues) !== JSON.stringify(expectedSummary.data_quality_issues)) errors.push(`Data quality issues mismatch: expected ${JSON.stringify(expectedSummary.data_quality_issues)}, got ${JSON.stringify(actualSummary.data_quality_issues)}`);
+  if (JSON.stringify(actualSummary.high_risk_patients) !== JSON.stringify(expectedSummary.high_risk_patients)) errors.push(`High risk patients mismatch: expected ${JSON.stringify(expectedSummary.high_risk_patients)}, got ${JSON.stringify(actualSummary.high_risk_patients)}`);
+  if (JSON.stringify(actualSummary.fever_patients) !== JSON.stringify(expectedSummary.fever_patients)) errors.push(`Fever patients mismatch: expected ${JSON.stringify(expectedSummary.fever_patients)}, got ${JSON.stringify(actualSummary.fever_patients)}`);
+
+  return errors;
+}
+
 export default function runTests() {
   console.log('Running Calculator tests')
   const errors = [];
@@ -328,6 +362,12 @@ export default function runTests() {
 
   console.log('\n\n\nTesting Temperature Risk...\n\n\n');
   errors.push(...testTemperature());
+
+  console.log('\n\n\nTesting Age Risk...\n\n\n');
+  errors.push(...testAge());
+
+  console.log("\n\n\nTesting Risk Summarization...\n\n\n");
+  errors.push(...testSummary());
 
   if (errors.length > 0) {
     console.error(`\n${errors.length} test(s) failed:`);

@@ -11,7 +11,6 @@ interface Patient {
 }
 
 
-
 const getBPStage = (systolic: number, diastolic: number): number => {
   if (
     systolic < 120
@@ -85,8 +84,46 @@ class Calculator {
     if (this.patient.age >= 40) return 1;
     return 0;
   }
+
+  SummarizeRisks() {
+    const bpRisk = this.BPRisk();
+    const tempRisk = this.TemperatureRisk();
+    const ageRisk = this.AgeRisk();
+    const totalRisk = bpRisk + tempRisk + ageRisk;
+    return {
+      bpRisk,
+      tempRisk,
+      ageRisk,
+      totalRisk
+    }
+  }
 }
 
-export type { Patient}
-export { Calculator };
+const SummarizeRisksForPatients = (patients: Patient[]) => {
+  const summary = patients.reduce((acc, patient) => {
+    const calculator = new Calculator(patient);
+    const risks = calculator.SummarizeRisks();
+    if (risks.bpRisk == 0 || risks.tempRisk == 0 || risks.ageRisk == 0) {
+      acc.data_quality_issues.push(patient.patient_id);
+      return acc;
+    }
+    else {
+      if (risks.totalRisk >= 4) {
+        acc.high_risk_patients.push(patient.patient_id);
+      }
+      if (risks.tempRisk === 2) {
+        acc.fever_patients.push(patient.patient_id);
+      }
+    }
+    return acc;
+  }, {
+    high_risk_patients: [], fever_patients: [], data_quality_issues: []
+  } as {
+    high_risk_patients: any[], fever_patients: any[], data_quality_issues: any[]
+  });
+  console.log('Summary of patient risks:', summary);
+  return summary;
+}
+export type { Patient }
+export { Calculator, SummarizeRisksForPatients };
 export default Calculator;
