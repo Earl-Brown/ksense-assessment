@@ -4,6 +4,7 @@ import { Calculator } from "../calculator.ts";
 interface TestPatient extends Patient {
   bprisk: number;
   temprisk: number;
+  agerisk: number;
 }
 
 const patientData: TestPatient[] = [
@@ -18,7 +19,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Sample_Hypertension",
     "medications": "DemoMed_A 10mg, TestDrug_B 500mg",
     "bprisk": 2,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO002",
     "name": "AssessmentUser, Jane",
@@ -30,7 +32,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Eval_Diabetes",
     "medications": "FakeMed 1000mg",
     "bprisk": 3,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 2
   }, {
     "patient_id": "DEMO003",
     "name": "SkillsTest, Bob",
@@ -42,7 +45,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Routine_Checkup",
     "medications": "n/a",
     "bprisk": 0,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO004",
     "name": "CodeChallenge, Alice",
@@ -54,7 +58,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Test_Hypertension",
     "medications": "AssessmentDrug 20mg",
     "bprisk": 0,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO005",
     "name": "DataTest, Charlie",
@@ -66,7 +71,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Fever_Assessment",
     "medications": "TestFlu 75mg",
     "bprisk": 0,
-    "temprisk": 2
+    "temprisk": 2,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO006",
     "name": "EdgeCase, Diana",
@@ -78,7 +84,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Elderly_Checkup",
     "medications": "DemoAspirin 81mg daily",
     "bprisk": 2,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 2
   }, {
     "patient_id": "DEMO007",
     "name": "ErrorTest, Frank",
@@ -90,7 +97,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "High_Fever",
     "medications": "TestAntibiotic 500mg TID",
     "bprisk": 3,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO008",
     "name": "BoundaryCase, Grace",
@@ -102,7 +110,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Severe_Fever",
     "medications": "AssessmentMed 850mg BID",
     "bprisk": 2,
-    "temprisk": 2
+    "temprisk": 2,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO009",
     "name": "StressTest, Henry",
@@ -114,8 +123,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Mild_Fever",
     "medications": "DemoMed 50mg",
     "bprisk": 2,
-    "temprisk": 2
-
+    "temprisk": 2,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO010",
     "name": "FinalTest, Ivy",
@@ -127,7 +136,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Assessment_Complete",
     "medications": "n/a",
     "bprisk": 3,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO012",
     "name": "ExtremeCase, Mary",
@@ -139,7 +149,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Critical_Assessment",
     "medications": "MaxDose 100mg QID",
     "bprisk": 3,
-    "temprisk": 2
+    "temprisk": 2,
+    "agerisk": 2
   }, {
     "patient_id": "DEMO013",
     "name": "Normal, Sarah",
@@ -151,7 +162,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Annual_Physical",
     "medications": "Multivitamin daily",
     "bprisk": 0,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO014",
     "name": "Healthy, Mike",
@@ -163,7 +175,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Sports_Physical",
     "medications": "n/a",
     "bprisk": 0,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO015",
     "name": "Athlete, Lisa",
@@ -175,7 +188,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Pre_Competition",
     "medications": "Protein supplements",
     "bprisk": 0,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 0
   }, {
     "patient_id": "DEMO016",
     "name": "Hypertensive, Robert",
@@ -187,7 +201,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Stage2_Hypertension",
     "medications": "Lisinopril 20mg, Hydrochlorothiazide 25mg",
     "bprisk": 3,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO017",
     "name": "Borderline, Karen",
@@ -199,7 +214,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Stage1_Hypertension",
     "medications": "Amlodipine 5mg",
     "bprisk": 2,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO018",
     "name": "Elevated, Tom",
@@ -211,7 +227,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Elevated_BP",
     "medications": "Lifestyle modifications",
     "bprisk": 1,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 1
   }, {
     "patient_id": "DEMO019",
     "name": "Senior, Betty",
@@ -223,7 +240,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Geriatric_Care",
     "medications": "Multiple daily meds",
     "bprisk": 3,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 2
   }, {
     "patient_id": "DEMO020",
     "name": "Elderly, Walter",
@@ -235,7 +253,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Hypertension_Elderly",
     "medications": "Losartan 100mg, Metoprolol 50mg",
     "bprisk": 2,
-    "temprisk": 0
+    "temprisk": 0,
+    "agerisk": 2
   }, {
     "patient_id": "DEMO021",
     "name": "Fever, Amanda",
@@ -247,7 +266,8 @@ const patientData: TestPatient[] = [
     "diagnosis": "Viral_Infection",
     "medications": "Acetaminophen 650mg",
     "bprisk": 2,
-    "temprisk": 2
+    "temprisk": 2,
+    "agerisk": 0
   }
 ]
 
@@ -279,6 +299,21 @@ const testTemperature = () => {
     console.log(`Patient ${patient.patient_id} Temperature Risk: ${tempRisk} (Expected: ${patient.temprisk})`);
     if (tempRisk !== patient.temprisk) {
       errors.push(`Temperature risk: Patient ${patient.patient_id}: expected ${patient.temprisk}, got ${tempRisk}`);
+    }
+  }
+  return errors;
+}
+
+const testAge = () => {
+  const errors = [];
+
+  for (let i = 0; i < patientData.length; i++) {
+    const patient = patientData[i];
+    const calculator = new Calculator(patient);
+    const ageRisk = calculator.AgeRisk();
+    console.log(`Patient ${patient.patient_id} Age Risk: ${ageRisk} (Expected: ${patient.agerisk})`);
+    if (ageRisk !== patient.agerisk) {
+      errors.push(`Age risk: Patient ${patient.patient_id}: expected ${patient.agerisk}, got ${ageRisk}`);
     }
   }
   return errors;

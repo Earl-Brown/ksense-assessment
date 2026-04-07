@@ -79,6 +79,12 @@ class Calculator {
     if (this.patient.temperature >= 99.6) return 1;
     return 0;
   }
+
+  AgeRisk() {
+    if (this.patient.age > 65) return 2;
+    if (this.patient.age >= 40) return 1;
+    return 0;
+  }
 }
 
 export type { Patient}
